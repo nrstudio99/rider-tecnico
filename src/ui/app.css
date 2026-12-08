@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #1f2933; background: #f5f7fa; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #cbd2d9; background: #fff; border-radius: 6px; cursor: pointer; }
+button:hover { background: #eef2f6; }
+button.active { background: #1f2933; color: #fff; border-color: #1f2933; }
+button.danger { color: #b42318; border-color: #f3b4ae; }
+button:disabled { opacity: .5; cursor: default; }
+.app { display: flex; flex-direction: column; height: 100vh; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #e4e7eb; }
+.toolbar .title { margin-right: 12px; font-size: 16px; }
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.workspace { flex: 1; display: grid; grid-template-columns: 170px 1fr 340px; min-height: 0; }
+.palette { padding: 12px; display: flex; flex-direction: column; gap: 6px; overflow: auto; border-right: 1px solid #e4e7eb; background: #fff; }
+.palette h3, .inspector h3 { margin: 0 0 6px; font-size: 14px; }
+.palette button { text-align: left; }
+.stage-editor { min-width: 0; min-height: 0; padding: 12px; }
+.inspector { padding: 12px; overflow: auto; border-left: 1px solid #e4e7eb; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #52606d; }
+.field input, .field textarea, .field select { font: inherit; font-size: 14px; color: #1f2933; padding: 6px 8px; border: 1px solid #cbd2d9; border-radius: 6px; width: 100%; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.hint { font-size: 12px; color: #616e7c; }
+.modal { position: fixed; inset: 0; background: rgba(31,41,51,.4); display: flex; align-items: center; justify-content: center; }
+.modal form { background: #fff; padding: 20px; border-radius: 10px; width: 340px; display: flex; flex-direction: column; gap: 10px; }
+.modal h2 { margin: 0; font-size: 18px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }

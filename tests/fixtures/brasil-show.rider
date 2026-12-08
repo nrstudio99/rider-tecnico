@@ -1,0 +1,748 @@
+{
+  "format": "rider",
+  "version": 1,
+  "band": {
+    "name": "Brasil Show",
+    "logo": null
+  },
+  "stage": {
+    "width": 10,
+    "depth": 5
+  },
+  "musicians": [
+    {
+      "id": "m1",
+      "name": "Virgílio",
+      "role": "Bateria",
+      "initials": "VM",
+      "monitorType": "Auscultador",
+      "monitorObs": "XLR Line (Mixer própria)",
+      "ownMixer": true,
+      "section": ""
+    },
+    {
+      "id": "m2",
+      "name": "",
+      "role": "Percussão",
+      "initials": "PC",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m3",
+      "name": "Mário",
+      "role": "Baixo",
+      "initials": "MM",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m4",
+      "name": "Paulo",
+      "role": "Guitarra 1",
+      "initials": "PR",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m5",
+      "name": "Jorge",
+      "role": "Trompete",
+      "initials": "JA",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m6",
+      "name": "Paulo F.",
+      "role": "Trombone",
+      "initials": "PF",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m7",
+      "name": "Eduardo",
+      "role": "Sax Tenor/Alto/Soprano",
+      "initials": "EA",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m8",
+      "name": "Nuno",
+      "role": "Keys 1",
+      "initials": "ND",
+      "monitorType": "In Ear",
+      "monitorObs": "XLR Line (Mixer própria)",
+      "ownMixer": true,
+      "section": ""
+    },
+    {
+      "id": "m9",
+      "name": "José",
+      "role": "Keys 2",
+      "initials": "JL",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m10",
+      "name": "Cláudia",
+      "role": "Voz",
+      "initials": "CS",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    },
+    {
+      "id": "m11",
+      "name": "Hugo",
+      "role": "Voz",
+      "initials": "HT",
+      "monitorType": "In Ear",
+      "monitorObs": "",
+      "ownMixer": false,
+      "section": ""
+    }
+  ],
+  "objects": [
+    {
+      "id": "o12",
+      "kind": "riser",
+      "label": "Estrado Bateria",
+      "x": 1.3,
+      "y": 1.3,
+      "w": 2,
+      "d": 2,
+      "h": 0.5,
+      "rotation": -6,
+      "musicianId": null,
+      "section": "Bateria",
+      "channelGroup": "",
+      "channels": [],
+      "power": [],
+      "stands": 0
+    },
+    {
+      "id": "o13",
+      "kind": "riser",
+      "label": "Estrado Percussão",
+      "x": 3.6,
+      "y": 1.3,
+      "w": 2,
+      "d": 2,
+      "h": 0.5,
+      "rotation": 0,
+      "musicianId": null,
+      "section": "Percussão",
+      "channelGroup": "",
+      "channels": [],
+      "power": [],
+      "stands": 0
+    },
+    {
+      "id": "o14",
+      "kind": "riser",
+      "label": "Estrado Metais",
+      "x": 6.4,
+      "y": 1.3,
+      "w": 2,
+      "d": 2,
+      "h": 0.5,
+      "rotation": 0,
+      "musicianId": null,
+      "section": "Metais",
+      "channelGroup": "",
+      "channels": [],
+      "power": [],
+      "stands": 0
+    },
+    {
+      "id": "o15",
+      "kind": "riser",
+      "label": "Estrado Metais",
+      "x": 8.4,
+      "y": 1.3,
+      "w": 2,
+      "d": 2,
+      "h": 0.5,
+      "rotation": 0,
+      "musicianId": null,
+      "section": "Metais",
+      "channelGroup": "",
+      "channels": [],
+      "power": [],
+      "stands": 0
+    },
+    {
+      "id": "o30",
+      "kind": "drums",
+      "label": "Bateria",
+      "x": 1.3,
+      "y": 1.2,
+      "w": 1.6,
+      "d": 1.4,
+      "h": 0,
+      "rotation": -6,
+      "musicianId": "m1",
+      "section": "Bateria",
+      "channelGroup": "Drums",
+      "channels": [
+        {
+          "id": "r16",
+          "instrument": "Bombo (In)",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r17",
+          "instrument": "Bombo (Out)",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r18",
+          "instrument": "Tarola 1 (Top)",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r19",
+          "instrument": "Tarola 1 (Bottom)",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r20",
+          "instrument": "Tarola 2 (Top)",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r21",
+          "instrument": "Tom 1",
+          "mic": "Mic",
+          "stand": "Clamp"
+        },
+        {
+          "id": "r22",
+          "instrument": "Tom 2",
+          "mic": "Mic",
+          "stand": "Clamp"
+        },
+        {
+          "id": "r23",
+          "instrument": "Tom 3",
+          "mic": "Mic",
+          "stand": "Clamp"
+        },
+        {
+          "id": "r24",
+          "instrument": "Tom 4",
+          "mic": "Mic",
+          "stand": "Clamp"
+        },
+        {
+          "id": "r25",
+          "instrument": "Tom 5",
+          "mic": "Mic",
+          "stand": "Clamp"
+        },
+        {
+          "id": "r26",
+          "instrument": "HH - L",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r27",
+          "instrument": "HH/Ride - R",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r28",
+          "instrument": "OH L",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r29",
+          "instrument": "OH R",
+          "mic": "Mic",
+          "stand": "Tripé"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": ""
+        }
+      ],
+      "stands": 0
+    },
+    {
+      "id": "o35",
+      "kind": "percussion",
+      "label": "Percussão",
+      "x": 3.6,
+      "y": 1.2,
+      "w": 1.4,
+      "d": 1.2,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m2",
+      "section": "Percussão",
+      "channelGroup": "Percussão",
+      "channels": [
+        {
+          "id": "r31",
+          "instrument": "Timbala",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r32",
+          "instrument": "Surdo",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r33",
+          "instrument": "OH L",
+          "mic": "Mic",
+          "stand": "Tripé"
+        },
+        {
+          "id": "r34",
+          "instrument": "OH R",
+          "mic": "Mic",
+          "stand": "Tripé"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": ""
+        }
+      ],
+      "stands": 0
+    },
+    {
+      "id": "o37",
+      "kind": "bassAmp",
+      "label": "Baixo",
+      "x": 1.4,
+      "y": 2.9,
+      "w": 0.7,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m3",
+      "section": "Baixo",
+      "channelGroup": "Baixo",
+      "channels": [
+        {
+          "id": "r36",
+          "instrument": "Baixo - Amplificador",
+          "mic": "XLR/D.I.",
+          "stand": "Tripé"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "Amp"
+        },
+        {
+          "count": 1,
+          "description": "(tablet)"
+        }
+      ],
+      "stands": 0
+    },
+    {
+      "id": "o40",
+      "kind": "guitarAmp",
+      "label": "Guitarra 1",
+      "x": 6.9,
+      "y": 2.8,
+      "w": 0.7,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m4",
+      "section": "Guitarra 1",
+      "channelGroup": "Guitarra",
+      "channels": [
+        {
+          "id": "r38",
+          "instrument": "Guitarra 1 (GEL)",
+          "mic": "Mic (Amp)",
+          "stand": ""
+        },
+        {
+          "id": "r39",
+          "instrument": "Guitarra 1 (Acústica)",
+          "mic": "XLR/D.I.",
+          "stand": ""
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "Amp"
+        },
+        {
+          "count": 1,
+          "description": "pedaleira"
+        }
+      ],
+      "stands": 1
+    },
+    {
+      "id": "o42",
+      "kind": "horn",
+      "label": "Trompete",
+      "x": 6,
+      "y": 1.5,
+      "w": 0.4,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m5",
+      "section": "Metais",
+      "channelGroup": "Metais",
+      "channels": [
+        {
+          "id": "r41",
+          "instrument": "Trompete",
+          "mic": "Mic",
+          "stand": "1 Shure ou Sennheiser (pinça)"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "(tablet)"
+        }
+      ],
+      "stands": 1
+    },
+    {
+      "id": "o44",
+      "kind": "horn",
+      "label": "Trombone",
+      "x": 7.4,
+      "y": 1.5,
+      "w": 0.4,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m6",
+      "section": "Metais",
+      "channelGroup": "Metais",
+      "channels": [
+        {
+          "id": "r43",
+          "instrument": "Trombone",
+          "mic": "Mic",
+          "stand": "1 Shure ou Sennheiser (pinça)"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "(tablet)"
+        }
+      ],
+      "stands": 1
+    },
+    {
+      "id": "o46",
+      "kind": "horn",
+      "label": "Sax",
+      "x": 8.7,
+      "y": 1.5,
+      "w": 0.4,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m7",
+      "section": "Metais",
+      "channelGroup": "Metais",
+      "channels": [
+        {
+          "id": "r45",
+          "instrument": "Sax Tenor / Alto / Soprano",
+          "mic": "Mic",
+          "stand": "1 Shure ou Sennheiser (pinça)"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "(tablet)"
+        }
+      ],
+      "stands": 1
+    },
+    {
+      "id": "o53",
+      "kind": "keys",
+      "label": "Keys 1 / BT",
+      "x": 8.6,
+      "y": 4.3,
+      "w": 1.4,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m8",
+      "section": "Keys 1",
+      "channelGroup": "Teclas",
+      "channels": [
+        {
+          "id": "r47",
+          "instrument": "Keys 1 - L",
+          "mic": "XLR/D.I.",
+          "stand": "Mixer própria"
+        },
+        {
+          "id": "r48",
+          "instrument": "Keys 1 - R",
+          "mic": "XLR/D.I.",
+          "stand": "Mixer própria"
+        },
+        {
+          "id": "r49",
+          "instrument": "Backing Track - L",
+          "mic": "XLR/D.I.",
+          "stand": "Macbook + Módulo Audio USB"
+        },
+        {
+          "id": "r50",
+          "instrument": "Backing Track - R",
+          "mic": "XLR/D.I.",
+          "stand": "Macbook + Módulo Audio USB"
+        },
+        {
+          "id": "r51",
+          "instrument": "Click",
+          "mic": "XLR/D.I.",
+          "stand": "Macbook + Módulo Audio USB"
+        },
+        {
+          "id": "r52",
+          "instrument": "Voz Off",
+          "mic": "XLR/D.I.",
+          "stand": "Macbook + Módulo Audio USB"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": ""
+        }
+      ],
+      "stands": 0
+    },
+    {
+      "id": "o55",
+      "kind": "talkback",
+      "label": "Talkback",
+      "x": 9.6,
+      "y": 3.7,
+      "w": 0.3,
+      "d": 0.3,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": null,
+      "section": "Keys 1",
+      "channelGroup": "",
+      "channels": [
+        {
+          "id": "r54",
+          "instrument": "Talkback",
+          "mic": "SM58",
+          "stand": "Tripé"
+        }
+      ],
+      "power": [],
+      "stands": 0
+    },
+    {
+      "id": "o58",
+      "kind": "keys",
+      "label": "Keys 2",
+      "x": 1.3,
+      "y": 4.3,
+      "w": 1.4,
+      "d": 0.4,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m9",
+      "section": "Keys 2",
+      "channelGroup": "Teclas",
+      "channels": [
+        {
+          "id": "r56",
+          "instrument": "Keys 2 - L",
+          "mic": "XLR/D.I.",
+          "stand": ""
+        },
+        {
+          "id": "r57",
+          "instrument": "Keys 2 - R",
+          "mic": "XLR/D.I.",
+          "stand": ""
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": ""
+        }
+      ],
+      "stands": 0
+    },
+    {
+      "id": "o60",
+      "kind": "vocalMic",
+      "label": "Voz Cláudia",
+      "x": 4.2,
+      "y": 4,
+      "w": 0.3,
+      "d": 0.3,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m10",
+      "section": "Cantores",
+      "channelGroup": "Vozes",
+      "channels": [
+        {
+          "id": "r59",
+          "instrument": "Voz – Cláudia (Cantora)",
+          "mic": "SM Beta 58 / SM58",
+          "stand": "Tripé"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "(tablet)"
+        }
+      ],
+      "stands": 0
+    },
+    {
+      "id": "o62",
+      "kind": "vocalMic",
+      "label": "Voz Hugo",
+      "x": 6,
+      "y": 4,
+      "w": 0.3,
+      "d": 0.3,
+      "h": 0,
+      "rotation": 0,
+      "musicianId": "m11",
+      "section": "Cantores",
+      "channelGroup": "Vozes",
+      "channels": [
+        {
+          "id": "r61",
+          "instrument": "Voz – Hugo (Cantor)",
+          "mic": "SM Beta 58 / SM58",
+          "stand": "Tripé"
+        }
+      ],
+      "power": [
+        {
+          "count": 1,
+          "description": "(tablet)"
+        }
+      ],
+      "stands": 0
+    }
+  ],
+  "looseRows": [
+    {
+      "id": "r63",
+      "instrument": "*** Reserva ***",
+      "mic": "SPARE",
+      "stand": "SPARE",
+      "group": ""
+    }
+  ],
+  "channelOrder": [
+    "r16",
+    "r17",
+    "r18",
+    "r19",
+    "r20",
+    "r21",
+    "r22",
+    "r23",
+    "r24",
+    "r25",
+    "r26",
+    "r27",
+    "r28",
+    "r29",
+    "r31",
+    "r32",
+    "r33",
+    "r34",
+    "r36",
+    "r38",
+    "r39",
+    "r41",
+    "r43",
+    "r45",
+    "r47",
+    "r48",
+    "r49",
+    "r50",
+    "r51",
+    "r52",
+    "r54",
+    "r56",
+    "r57",
+    "r59",
+    "r61",
+    "r63"
+  ],
+  "groupHeaders": true,
+  "auxOrder": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7",
+    "m8",
+    "m9",
+    "m10",
+    "m11"
+  ],
+  "texts": {
+    "monitorNotes": "A sequência e número dos auxiliares são só indicativos. Podem ser alterados de acordo com o técnico.",
+    "contact": "Contacto Exemplo\nexemplo@example.com\nTlm: 900 000 000"
+  }
+}
