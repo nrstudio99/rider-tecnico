@@ -1,0 +1,56 @@
+@page portrait { size: A4 portrait; margin: 14mm 15mm 16mm;
+  @bottom-center { content: counter(page); font: 10pt Inter, system-ui, sans-serif; color: #52606d; } }
+@page landscape { size: A4 landscape; margin: 10mm 14mm 12mm;
+  @bottom-center { content: counter(page); font: 10pt Inter, system-ui, sans-serif; color: #52606d; } }
+
+.rider-pages { font-family: Inter, system-ui, sans-serif; color: #1f2933; font-size: 10.5pt; }
+.sheet { background: #fff; }
+.sheet.portrait { page: portrait; }
+.sheet.landscape { page: landscape; }
+.sheet + .sheet { break-before: page; }
+
+.sheet-head { display: grid; grid-template-columns: 35mm 1fr 35mm; align-items: end; margin-bottom: 8mm; }
+.sheet-logo { height: 32mm; display: flex; align-items: flex-start; }
+.sheet-logo img { max-height: 32mm; max-width: 35mm; object-fit: contain; }
+.sheet-title { text-align: center; }
+.sheet-title h1 { font-size: 16pt; margin: 0 0 4mm; text-decoration: underline; }
+.sheet-title h2 { font-size: 13pt; margin: 0; }
+.sheet-title h1 + h2 { font-size: 11pt; text-decoration: underline; }
+
+.reqs { display: grid; grid-template-columns: 38mm 1fr; row-gap: 9mm; margin: 6mm 0 0 8mm; }
+.reqs dt { font-weight: 700; }
+.reqs dd { margin: 0; font-style: italic; display: flex; flex-direction: column; gap: 3mm; }
+.reqs .pair { display: grid; grid-template-columns: 40mm 1fr; }
+.reqs .pair b { font-style: normal; }
+
+.rider-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.rider-table th, .rider-table td { border: 0.6pt solid #1f2933; padding: 0.3mm 2mm; text-align: left; height: 4.2mm; }
+.rider-table .cols th { background: #8eaadb; text-align: center; padding: 1.2mm 2mm; }
+.rider-table td.c { text-align: center; }
+.rider-table tr { break-inside: avoid; }
+.rider-table tr.group td { background: #c8ccd0; height: 2.2mm; padding: 0 2mm; font-size: 8.5pt; text-align: center; }
+.rider-table tr.page-head th { border: none; padding: 0; text-align: left; background: none; }
+.rider-table thead { display: table-header-group; }
+.monitors { margin-top: 4mm; }
+
+.notes { margin-top: 10mm; }
+.notes ol { padding-left: 7mm; }
+.notes li { margin-bottom: 1.5mm; }
+.contact { margin-top: 10mm; }
+.pre { white-space: pre-line; }
+
+.plot-box { height: 150mm; }
+.sheet.landscape .sheet-head { margin-bottom: 2mm; }
+.sheet.landscape .sheet-logo, .sheet.landscape .sheet-logo img { height: 24mm; max-height: 24mm; }
+
+@media screen {
+  .rider-pages { display: flex; flex-direction: column; align-items: center; gap: 12mm; padding: 10mm 0; }
+  .sheet { box-shadow: 0 1px 4px rgba(0,0,0,.15); box-sizing: border-box; }
+  .sheet.portrait { width: 210mm; min-height: 297mm; padding: 14mm 15mm 16mm; }
+  .sheet.landscape { width: 297mm; min-height: 210mm; padding: 10mm 14mm 12mm; }
+}
+@media print {
+  html, body, .preview { background: #fff !important; }
+  .no-print { display: none !important; }
+  .app, .page { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
+}

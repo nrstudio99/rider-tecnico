@@ -8,6 +8,7 @@ import { ChannelOrderEditor } from './ChannelOrderEditor';
 import { MusiciansEditor } from './MusiciansEditor';
 import { TextsEditor } from './TextsEditor';
 import { useLib } from './storeContext';
+import { RiderPages } from './preview/RiderPages';
 import { newRider } from '../model/defaults';
 
 type Tab = 'palco' | 'vias' | 'monicao' | 'textos' | 'preview';
@@ -45,7 +46,7 @@ export function App() {
 
   return (
     <div class="app">
-      <header class="toolbar">
+      <header class="toolbar no-print">
         <strong class="title">{doc.band.name}{dirty ? ' •' : ''}</strong>
         <button type="button" onClick={() => { if (confirmDiscard()) setShowNew(true); }}>Novo</button>
         <nav class="tabs">
@@ -64,6 +65,12 @@ export function App() {
       {tab === 'vias' && <main class="page"><ChannelOrderEditor /></main>}
       {tab === 'monicao' && <main class="page"><MusiciansEditor /></main>}
       {tab === 'textos' && <main class="page"><TextsEditor /></main>}
+      {tab === 'preview' && (
+        <main class="page preview">
+          <div class="preview-actions no-print"><button type="button" onClick={() => window.print()}>Imprimir / PDF</button></div>
+          <RiderPages doc={doc} />
+        </main>
+      )}
       {showNew && (
         <NewRiderDialog onCancel={() => setShowNew(false)}
           onCreate={(n, w, d) => { store.replaceDoc(newRider(n, w, d)); setShowNew(false); setTab('palco'); }} />

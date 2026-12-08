@@ -4,6 +4,9 @@ import { StoreCtx, LibraryCtx } from './ui/storeContext';
 import { createLibraryStore } from './state/library';
 import { createStore } from './state/store';
 import { newRider } from './model/defaults';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import './ui/app.css';
 
 const store = createStore(newRider('Nova banda', 10, 5));
