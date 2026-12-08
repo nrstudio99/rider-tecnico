@@ -6,7 +6,7 @@ export async function newRider(page: Page, name: string, w: number, d: number) {
   await page.getByLabel('Nome da banda', { exact: true }).fill(name);
   await page.getByLabel('Boca de cena (m)', { exact: true }).fill(String(w));
   await page.getByLabel('Fundo (m)', { exact: true }).fill(String(d));
-  await page.getByRole('button', { name: 'Criar' }).click();
+  await page.getByRole('button', { name: 'Criar', exact: true }).click();
 }
 
 /** Converte metros do palco em coordenadas do ecrã. */

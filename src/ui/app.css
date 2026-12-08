@@ -58,3 +58,7 @@ button:disabled { opacity: .5; cursor: default; }
 .file-btn input { display: none; }
 .preview { background: #e4e7eb; }
 .preview-actions { display: flex; justify-content: center; }
+.file-name { font-size: 12px; color: #616e7c; margin-right: 8px; }
+.error-banner { background: #fdecea; color: #8a1c12; padding: 8px 12px; border-bottom: 1px solid #f3b4ae; display: flex; align-items: center; gap: 8px; }
+.error-banner button { padding: 0 8px; margin-left: auto; }
+.lib-file { display: flex; flex-direction: column; gap: 4px; }
