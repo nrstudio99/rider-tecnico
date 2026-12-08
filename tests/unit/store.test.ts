@@ -1,0 +1,73 @@
+import { createStore, isOutsideStage } from '../../src/state/store';
+import { doc, obj, rows } from './helpers';
+
+describe('store', () => {
+  it('moveObject encaixa a 0,1 m', () => {
+    const s = createStore(doc([obj('o')]));
+    s.moveObject('o', 1.234, 2.06);
+    const o = s.getState().doc.objects[0];
+    expect([o.x, o.y]).toEqual([1.2, 2.1]);
+  });
+
+  it('removeMusician deixa objetos sem músico e tira do auxOrder', () => {
+    const d = doc([obj('a', { musicianId: 'm' }), obj('b', { musicianId: 'm' })]);
+    d.musicians = [{ id: 'm', name: 'X', role: 'Baixo', initials: 'X', monitorType: 'In Ear', monitorObs: '', ownMixer: false, section: '' }];
+    d.auxOrder = ['m'];
+    const s = createStore(d);
+    s.removeMusician('m');
+    const st = s.getState().doc;
+    expect(st.objects.map((o) => o.musicianId)).toEqual([null, null]);
+    expect(st.auxOrder).toEqual([]);
+    expect(st.musicians).toEqual([]);
+  });
+
+  it('reduzir palco não mexe nos objetos', () => {
+    const s = createStore(doc([obj('o', { x: 8, y: 2 })]));
+    s.setStage(6, 4);
+    const st = s.getState().doc;
+    expect(st.objects[0].x).toBe(8);
+    expect(isOutsideStage(st.objects[0], st.stage)).toBe(true);
+    expect(isOutsideStage({ ...st.objects[0], x: 3 }, st.stage)).toBe(false);
+  });
+
+  it('isOutsideStage considera a rotação', () => {
+    const o = obj('o', { x: 1, y: 1, w: 2, d: 0.2, rotation: 0 });
+    expect(isOutsideStage(o, { width: 10, depth: 5 })).toBe(false);
+    expect(isOutsideStage({ ...o, rotation: 90 }, { width: 10, depth: 5 })).toBe(false);
+    expect(isOutsideStage({ ...o, y: 0.5, rotation: 90 }, { width: 10, depth: 5 })).toBe(true);
+  });
+
+  it('removeObject tira as linhas e addObject sem vias não mexe', () => {
+    const s = createStore(doc([obj('dr', { channels: rows('k', 2) }), obj('v', { channels: rows('v', 1) })]));
+    s.removeObject('dr');
+    expect(s.getState().doc.channelOrder).toEqual(['v1']);
+    s.addObject('drums', 2, 2);
+    expect(s.getState().doc.channelOrder).toEqual(['v1']);
+    expect(s.getState().doc.objects).toHaveLength(2);
+  });
+
+  it('addMusician vai para o fim do auxOrder', () => {
+    const s = createStore(doc());
+    const id = s.addMusician({ name: 'Nuno', role: 'Keys 1' });
+    expect(s.getState().doc.auxOrder).toEqual([id]);
+  });
+
+  it('dirty', () => {
+    const s = createStore(doc([obj('o')]));
+    expect(s.getState().dirty).toBe(false);
+    s.updateObject('o', { label: 'Novo' });
+    expect(s.getState().dirty).toBe(true);
+    s.markSaved();
+    expect(s.getState().dirty).toBe(false);
+  });
+
+  it('addLooseRow e updateRow', () => {
+    const s = createStore(doc());
+    const id = s.addLooseRow('');
+    s.updateRow(id, { instrument: 'Talkback' });
+    expect(s.getState().doc.looseRows[0].instrument).toBe('Talkback');
+    expect(s.getState().doc.channelOrder).toEqual([id]);
+    s.removeRow(id);
+    expect(s.getState().doc.channelOrder).toEqual([]);
+  });
+});
