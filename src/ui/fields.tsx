@@ -1,22 +1,30 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 let seq = 0;
 const useId = () => useState(() => `f${++seq}`)[0];
 
-export function NumField({ label, value, onCommit, step = 0.1, min }: { label: string; value: number; onCommit: (v: number) => void; step?: number; min?: number }) {
+/** Campo não controlado: o DOM guarda o que se escreve; só é atualizado de fora quando não tem o foco. */
+function useSyncedInput<T extends HTMLInputElement | HTMLTextAreaElement>(value: string) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (el && document.activeElement !== el && el.value !== value) el.value = value;
+  }, [value]);
+  return ref;
+}
+
+export function NumField({ label, value, onCommit, min }: { label: string; value: number; onCommit: (v: number) => void; step?: number; min?: number }) {
   const id = useId();
-  const [text, setText] = useState(String(value));
-  useEffect(() => setText(String(value)), [value]);
+  const ref = useSyncedInput<HTMLInputElement>(String(value));
   const commit = (e: Event) => {
-    const raw = (e.target as HTMLInputElement).value;
-    const v = parseFloat(raw.replace(',', '.'));
-    if (Number.isFinite(v) && (min === undefined || v >= min)) onCommit(v); else setText(String(value));
+    const el = e.target as HTMLInputElement;
+    const v = parseFloat(el.value.replace(',', '.'));
+    if (Number.isFinite(v) && (min === undefined || v >= min)) { if (v !== value) onCommit(v); } else el.value = String(value);
   };
   return (
     <label class="field" for={id}>
       <span>{label}</span>
-      <input id={id} type="text" inputMode="decimal" value={text} data-step={step}
-        onInput={(e) => setText((e.target as HTMLInputElement).value)}
+      <input ref={ref} id={id} type="text" inputMode="decimal" defaultValue={String(value)}
         onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') commit(e); }} />
     </label>
   );
@@ -24,18 +32,13 @@ export function NumField({ label, value, onCommit, step = 0.1, min }: { label: s
 
 export function TextField({ label, value, onCommit, multiline }: { label: string; value: string; onCommit: (v: string) => void; multiline?: boolean }) {
   const id = useId();
-  const [text, setText] = useState(value);
-  useEffect(() => setText(value), [value]);
-  const props = {
-    id, value: text,
-    onInput: (e: Event) => setText((e.target as HTMLInputElement).value),
-    onBlur: (e: Event) => { const v = (e.target as HTMLInputElement).value; if (v !== value) onCommit(v); },
-  };
+  const ref = useSyncedInput<any>(value);
+  const commit = (e: Event) => { const v = (e.target as HTMLInputElement).value; if (v !== value) onCommit(v); };
   return (
     <label class="field" for={id}>
       <span>{label}</span>
-      {multiline ? <textarea rows={4} {...props} />
-        : <input type="text" {...props} onKeyDown={(e) => { if (e.key === 'Enter') props.onBlur(e); }} />}
+      {multiline ? <textarea ref={ref} id={id} rows={4} defaultValue={value} onBlur={commit} />
+        : <input ref={ref} id={id} type="text" defaultValue={value} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') commit(e); }} />}
     </label>
   );
 }
