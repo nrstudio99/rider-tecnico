@@ -28,3 +28,12 @@ describe('PlotSvg', () => {
     expect(p.querySelectorAll('[data-outside="true"]').length).toBe(0);
   });
 });
+
+describe('PlotSvg: músicos', () => {
+  it('mostra o nome do músico junto às iniciais no papel', () => {
+    const { container } = render(<PlotSvg doc={brasil()} mode="print" />);
+    const texts = [...container.querySelectorAll('text')].map((t) => t.textContent);
+    expect(texts).toContain('Virgílio');
+    expect(texts).toContain('Cláudia');
+  });
+});

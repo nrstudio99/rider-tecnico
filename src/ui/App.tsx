@@ -59,7 +59,9 @@ export function App() {
     if (!r) return;
     store.replaceDoc(r.doc); handle.current = r.handle; setFileName(r.handle.name); setTab('palco');
   });
+  const commitFocused = () => { const a = document.activeElement as HTMLElement | null; if (a && a.matches('input, textarea')) a.blur(); };
   const save = (as = false) => run(async () => {
+    commitFocused();
     const h = await (as ? files.saveRiderAs(store.getState().doc) : files.saveRider(store.getState().doc, handle.current));
     if (!h) return;
     handle.current = h; setFileName(h.name); store.markSaved();
@@ -67,7 +69,7 @@ export function App() {
 
   // aviso ao fechar com alterações por guardar
   useEffect(() => {
-    const onUnload = (e: BeforeUnloadEvent) => { if (store.getState().dirty) { e.preventDefault(); e.returnValue = ''; } };
+    const onUnload = (e: BeforeUnloadEvent) => { commitFocused(); if (store.getState().dirty) { e.preventDefault(); e.returnValue = ''; } };
     const onKey = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(e.shiftKey); } };
     window.addEventListener('beforeunload', onUnload);
     window.addEventListener('keydown', onKey);
@@ -75,24 +77,27 @@ export function App() {
   }, []);
 
   // biblioteca: ficheiro lembrado entre sessões e gravado a cada alteração
+  const libReady = useRef(false);
   const attachLibrary = async (h: FileSystemFileHandle) => {
-    libHandle.current = h;
-    libStore.replace(await files.loadLibrary(h));
+    const lib = await files.loadLibrary(h); // se falhar, nada fica ligado ao ficheiro
+    libReady.current = false;
+    libStore.replace(lib);
+    libHandle.current = h; libReady.current = true;
+    await files.rememberLibrary(h);
     setLibStatus('ready');
   };
   useEffect(() => {
     if (!files.fsSupported()) return;
     files.getLibraryHandle().then((r) => {
       if (!r) return;
-      libHandle.current = r.handle;
-      if (r.granted) run(() => attachLibrary(r.handle)); else setLibStatus('needs-permission');
+      if (r.granted) run(() => attachLibrary(r.handle)); else { libHandle.current = r.handle; setLibStatus('needs-permission'); }
     }).catch(() => {});
-    return libStore.subscribe((lib) => { if (libHandle.current) files.saveLibrary(libHandle.current, lib).catch((e) => setError(`Não foi possível gravar a biblioteca: ${e?.message ?? e}`)); });
+    return libStore.subscribe((lib) => { if (libHandle.current && libReady.current) files.saveLibrary(libHandle.current, lib).catch((e) => setError(`Não foi possível gravar a biblioteca: ${e?.message ?? e}`)); });
   }, []);
   const libActions = {
     status: libStatus,
     onOpen: () => run(async () => { const h = await files.chooseLibraryFile('open'); if (h) await attachLibrary(h); }),
-    onCreate: () => run(async () => { const h = await files.chooseLibraryFile('create'); if (h) { libHandle.current = h; await files.saveLibrary(h, libStore.get()); setLibStatus('ready'); } }),
+    onCreate: () => run(async () => { const h = await files.chooseLibraryFile('create'); if (h) { await files.saveLibrary(h, libStore.get()); libHandle.current = h; libReady.current = true; await files.rememberLibrary(h); setLibStatus('ready'); } }),
     onRegrant: () => run(async () => { if (libHandle.current && await files.regrantLibrary(libHandle.current)) await attachLibrary(libHandle.current); }),
   };
 

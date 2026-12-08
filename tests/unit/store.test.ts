@@ -71,3 +71,20 @@ describe('store', () => {
     expect(s.getState().doc.channelOrder).toEqual([]);
   });
 });
+
+describe('store: biblioteca', () => {
+  it('pôr da biblioteca reutiliza o músico com o mesmo nome e função', async () => {
+    const { toLibraryItem } = await import('../../src/library/library');
+    const m = { id: 'm', name: 'Virgílio', role: 'Bateria', initials: 'VM', monitorType: 'In Ear', monitorObs: '', ownMixer: false, section: '' };
+    const item = toLibraryItem(obj('dr', { musicianId: 'm' }), m, 'Bateria (Virgílio)');
+    const d = doc();
+    d.musicians = [m]; d.auxOrder = ['m'];
+    const s = createStore(d);
+    s.addFromLibrary(item, 1, 1);
+    s.addFromLibrary(item, 3, 1);
+    const st = s.getState().doc;
+    expect(st.musicians).toHaveLength(1);
+    expect(st.auxOrder).toEqual(['m']);
+    expect(st.objects.map((o) => o.musicianId)).toEqual(['m', 'm']);
+  });
+});

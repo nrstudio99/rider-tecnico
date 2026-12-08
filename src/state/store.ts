@@ -58,7 +58,12 @@ export function createStore(initial: RiderDoc) {
     addFromLibrary(item: LibraryItem, x: number, y: number): string {
       const { object, musician } = instantiate(item, snap(x), snap(y));
       change((d) => {
-        if (musician) { d.musicians.push(musician); d.auxOrder.push(musician.id); }
+        if (musician) {
+          const same = d.musicians.find((m) => m.name.trim().toLowerCase() === musician.name.trim().toLowerCase()
+            && m.role.trim().toLowerCase() === musician.role.trim().toLowerCase());
+          if (same) object.musicianId = same.id;
+          else { d.musicians.push(musician); d.auxOrder.push(musician.id); }
+        }
         d.objects.push(object);
         d.channelOrder = insertObjectRows(d, object);
       });

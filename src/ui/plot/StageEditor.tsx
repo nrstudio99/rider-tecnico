@@ -18,7 +18,7 @@ export function StageEditor({ library }: { library?: { items: import('../../mode
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (t.closest('input, textarea, select')) return;
+      if (t !== document.body && !t.closest('.stage-editor')) return;
       const sel = store.getState().selection;
       if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); store.removeObject(sel); }
     };
@@ -27,6 +27,8 @@ export function StageEditor({ library }: { library?: { items: import('../../mode
   }, [store]);
 
   function startDrag(id: string, e: PointerEvent) {
+    // o preventDefault impede o campo em edição de perder o foco: grava-o antes de mudar de seleção
+    (document.activeElement as HTMLElement | null)?.blur?.();
     e.preventDefault();
     store.select(id);
     const svg = svgRef.current!;

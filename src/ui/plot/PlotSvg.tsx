@@ -94,6 +94,10 @@ export function PlotSvg({ doc, mode, selection, svgRef, onObjectPointerDown, onR
               <g>
                 <circle cx={o.x} cy={personY} r={0.17} fill="#1f2933"><title>{m.name || m.role}</title></circle>
                 <text x={o.x} y={personY + 0.055} font-size={0.14} font-weight="700" text-anchor="middle" fill="#fff">{m.initials}</text>
+                {m.name.trim() && (
+                  <text x={o.x + 0.22} y={personY + 0.05} font-size={0.13} font-weight="600" fill="#1f2933"
+                    stroke="#fff" stroke-width={0.04} paint-order="stroke">{m.name.trim().split(/\s+/)[0]}</text>
+                )}
               </g>
             )}
             {name && <text x={labelX} y={labelY} font-size={0.14} font-weight="600" text-anchor="middle" fill="#1f2933">{name}</text>}

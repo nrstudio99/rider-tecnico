@@ -21,7 +21,7 @@ export function Inspector() {
   const up = (patch: Parameters<typeof store.updateObject>[1]) => store.updateObject(o.id, patch);
   const musician = doc.musicians.find((m) => m.id === o.musicianId) ?? null;
   return (
-    <div class="inspector">
+    <div class="inspector" key={o.id}>
       <h3>{o.label}</h3>
       <TextField label="Nome" value={o.label} onCommit={(v) => up({ label: v })} />
       {o.kind !== 'riser' && (

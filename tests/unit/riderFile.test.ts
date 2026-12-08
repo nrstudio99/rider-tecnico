@@ -34,3 +34,24 @@ describe('riderFile', () => {
     expect(parseRider(JSON.stringify(doc)).channelOrder).toEqual(['r1', 'r2']);
   });
 });
+
+describe('riderFile: estrutura interna', () => {
+  it('preenche campos em falta com valores por omissão', () => {
+    const raw = JSON.parse(serializeRider(sample()));
+    delete raw.objects[0].power;
+    delete raw.texts.monitorNotes;
+    delete raw.musicians[0].ownMixer;
+    const d = parseRider(JSON.stringify(raw));
+    expect(d.objects[0].power).toEqual([]);
+    expect(d.texts.monitorNotes).toBe('');
+    expect(d.musicians[0].ownMixer).toBe(false);
+  });
+  it('tipos errados dão a mensagem de ficheiro danificado', () => {
+    const raw = JSON.parse(serializeRider(sample()));
+    raw.objects[0].channels = 'x';
+    expect(() => parseRider(JSON.stringify(raw))).toThrowError('O ficheiro está danificado ou não é um rider.');
+    const raw2 = JSON.parse(serializeRider(sample()));
+    raw2.objects[0].x = 'longe';
+    expect(() => parseRider(JSON.stringify(raw2))).toThrowError('O ficheiro está danificado ou não é um rider.');
+  });
+});

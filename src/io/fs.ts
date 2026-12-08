@@ -64,8 +64,12 @@ export async function chooseLibraryFile(mode: 'open' | 'create'): Promise<Handle
       ? (await w.showOpenFilePicker({ types: LIB_TYPES }))[0]
       : await w.showSaveFilePicker({ suggestedName: 'biblioteca.rider-lib', types: LIB_TYPES });
   } catch (e: any) { if (e?.name === 'AbortError') return null; throw e; }
-  await set(LIB_KEY, handle);
   return handle;
+}
+
+/** Lembra a biblioteca entre sessões. Só depois de a ler (ou criar) com sucesso. */
+export async function rememberLibrary(handle: Handle) {
+  try { await set(LIB_KEY, handle); } catch { /* sem IndexedDB: fica só nesta sessão */ }
 }
 
 export async function forgetLibrary() { await del(LIB_KEY); }

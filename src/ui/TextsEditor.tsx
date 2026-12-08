@@ -12,7 +12,9 @@ export function TextsEditor({ onPickLogo }: { onPickLogo?: (f: File) => void }) 
         {doc.band.logo ? <img src={doc.band.logo} alt="Logo da banda" class="logo-preview" /> : <p class="hint">Sem logo.</p>}
         <label class="file-btn">Escolher imagem…
           <input type="file" accept="image/*" aria-label="Escolher logo" onChange={(e) => {
-            const f = (e.target as HTMLInputElement).files?.[0]; if (f) onPickLogo?.(f);
+            const input = e.target as HTMLInputElement;
+            const f = input.files?.[0]; if (f) onPickLogo?.(f);
+            input.value = '';
           }} />
         </label>
         {doc.band.logo && <button type="button" onClick={() => store.setBand({ logo: null })}>Tirar logo</button>}
