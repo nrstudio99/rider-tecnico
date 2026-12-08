@@ -32,3 +32,15 @@ export interface RiderDoc {
   auxOrder: string[];
   texts: { monitorNotes: string; contact: string };
 }
+
+export interface LibraryItem {
+  id: string; name: string;
+  object: Omit<StageObject, 'id' | 'x' | 'y' | 'musicianId'>;
+  musician: Omit<Musician, 'id'> | null;
+}
+
+export interface LibraryDoc {
+  format: 'rider-lib'; version: 1;
+  items: LibraryItem[];
+  musicians: (Omit<Musician, 'id'> & { libId: string })[];
+}
