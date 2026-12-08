@@ -1,0 +1,36 @@
+import { newRider } from '../../src/model/defaults';
+import { serializeRider, parseRider, RiderFileError } from '../../src/io/riderFile';
+import type { RiderDoc } from '../../src/model/types';
+
+function sample(): RiderDoc {
+  const doc = newRider('Brasil Show', 10, 5);
+  doc.musicians.push({ id: 'm1', name: 'Virgílio Marujo', role: 'Bateria', initials: 'VM', monitorType: 'Auscultador', monitorObs: 'XLR Line (Mixer própria)', ownMixer: true, section: 'Bateria' });
+  doc.objects.push({ id: 'o1', kind: 'drums', label: 'Bateria', x: 1, y: 1, w: 2, d: 2, h: 0, rotation: 0, musicianId: 'm1', section: 'Bateria', channelGroup: 'Drums',
+    channels: [{ id: 'r1', instrument: 'Bombo (In)', mic: 'Mic', stand: 'Tripé' }], power: [{ count: 1, description: '' }], stands: 0 });
+  doc.channelOrder = ['r1'];
+  doc.auxOrder = ['m1'];
+  return doc;
+}
+
+describe('riderFile', () => {
+  it('roundtrip', () => {
+    const doc = sample();
+    expect(parseRider(serializeRider(doc))).toEqual(doc);
+  });
+  it('rejeita JSON inválido', () => {
+    expect(() => parseRider('{oops')).toThrowError(new RiderFileError('O ficheiro está danificado ou não é um rider.'));
+  });
+  it('rejeita outro formato', () => {
+    expect(() => parseRider('{"format":"x"}')).toThrowError('O ficheiro está danificado ou não é um rider.');
+  });
+  it('rejeita versão futura', () => {
+    const d = { ...sample(), version: 2 };
+    expect(() => parseRider(JSON.stringify(d))).toThrowError('Este rider foi criado numa versão mais recente da app.');
+  });
+  it('channelOrder coerente', () => {
+    const doc = sample();
+    doc.objects[0].channels.push({ id: 'r2', instrument: 'Bombo (Out)', mic: 'Mic', stand: 'Tripé' });
+    doc.channelOrder = ['ghost', 'r1'];
+    expect(parseRider(JSON.stringify(doc)).channelOrder).toEqual(['r1', 'r2']);
+  });
+});
