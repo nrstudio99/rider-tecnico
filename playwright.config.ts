@@ -10,5 +10,8 @@ export default defineConfig({
     launchOptions: existsSync(preinstalled) ? { executablePath: preinstalled } : {},
     baseURL: 'http://localhost:5179', viewport: { width: 1400, height: 900 }, trace: 'off',
   },
-  webServer: { command: 'npx vite --port 5179 --strictPort', url: 'http://localhost:5179', reuseExistingServer: true, timeout: 60_000 },
+  webServer: [
+    { command: 'npx vite --port 5179 --strictPort', url: 'http://localhost:5179', reuseExistingServer: true, timeout: 60_000 },
+    { command: 'npx vite build && npx vite preview --port 4179 --strictPort', url: 'http://localhost:4179', reuseExistingServer: true, timeout: 180_000 },
+  ],
 });
