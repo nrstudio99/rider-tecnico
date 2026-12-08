@@ -3,6 +3,11 @@ import { useApp } from './storeContext';
 import { Palette } from './Palette';
 import { StageEditor } from './plot/StageEditor';
 import { Inspector } from './Inspector';
+import { LibraryPanel } from './LibraryPanel';
+import { ChannelOrderEditor } from './ChannelOrderEditor';
+import { MusiciansEditor } from './MusiciansEditor';
+import { TextsEditor } from './TextsEditor';
+import { useLib } from './storeContext';
 import { newRider } from '../model/defaults';
 
 type Tab = 'palco' | 'vias' | 'monicao' | 'textos' | 'preview';
@@ -32,6 +37,7 @@ function NewRiderDialog({ onCreate, onCancel }: { onCreate: (n: string, w: numbe
 
 export function App() {
   const [store, { doc, dirty }] = useApp();
+  const [, library] = useLib();
   const [tab, setTab] = useState<Tab>('palco');
   const [showNew, setShowNew] = useState(false);
 
@@ -50,11 +56,14 @@ export function App() {
       </header>
       {tab === 'palco' && (
         <main class="workspace">
-          <Palette />
-          <StageEditor />
+          <div class="sidebar"><Palette /><LibraryPanel /></div>
+          <StageEditor library={library} />
           <Inspector />
         </main>
       )}
+      {tab === 'vias' && <main class="page"><ChannelOrderEditor /></main>}
+      {tab === 'monicao' && <main class="page"><MusiciansEditor /></main>}
+      {tab === 'textos' && <main class="page"><TextsEditor /></main>}
       {showNew && (
         <NewRiderDialog onCancel={() => setShowNew(false)}
           onCreate={(n, w, d) => { store.replaceDoc(newRider(n, w, d)); setShowNew(false); setTab('palco'); }} />
