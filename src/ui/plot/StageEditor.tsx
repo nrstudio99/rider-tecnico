@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks';
-import type { ObjectKind } from '../../model/types';
+import type { ObjectKind, TextPart } from '../../model/types';
 import { useApp } from '../storeContext';
 import { DRAG_KIND } from '../Palette';
 import { LIB_DRAG } from '../LibraryPanel';
@@ -41,6 +41,20 @@ export function StageEditor({ library }: { library?: { items: import('../../mode
     window.addEventListener('pointerup', up);
   }
 
+  function startTextDrag(id: string, part: TextPart, e: PointerEvent) {
+    (document.activeElement as HTMLElement | null)?.blur?.();
+    e.preventDefault();
+    store.select(id);
+    const svg = svgRef.current!;
+    const o = store.getState().doc.objects.find((x) => x.id === id)!;
+    const [ox, oy] = o.offsets?.[part] ?? [0, 0];
+    const start = toStage(svg, e.clientX, e.clientY);
+    const move = (ev: PointerEvent) => { const p = toStage(svg, ev.clientX, ev.clientY); store.setOffset(id, part, ox + p.x - start.x, oy + p.y - start.y); };
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  }
+
   function startRotate(id: string, e: PointerEvent) {
     e.preventDefault();
     const svg = svgRef.current!;
@@ -69,7 +83,7 @@ export function StageEditor({ library }: { library?: { items: import('../../mode
   return (
     <div class="stage-editor" onDragOver={(e) => e.preventDefault()} onDrop={onDrop}>
       <PlotSvg doc={doc} mode="edit" selection={selection} svgRef={svgRef}
-        onObjectPointerDown={startDrag} onRotatePointerDown={startRotate}
+        onObjectPointerDown={startDrag} onRotatePointerDown={startRotate} onTextPointerDown={startTextDrag}
         onBackgroundPointerDown={() => store.select(null)} />
     </div>
   );

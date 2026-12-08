@@ -1,10 +1,15 @@
 import type { StageObject } from '../model/types';
 import { useApp } from './storeContext';
 import { TextField } from './fields';
+import { useState } from 'preact/hooks';
+import { parseChannelPaste } from '../rider/paste';
 
 /** Linhas de um objeto, pela ordem global. */
 export function ChannelTableEditor({ o }: { o: StageObject }) {
   const [store, { doc }] = useApp();
+  const [pasting, setPasting] = useState(false);
+  const [text, setText] = useState('');
+  const pasted = parseChannelPaste(text);
   const pos = new Map(doc.channelOrder.map((id, i) => [id, i]));
   const rows = [...o.channels].sort((a, b) => (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
   const swap = (i: number, j: number) => {
@@ -29,6 +34,20 @@ export function ChannelTableEditor({ o }: { o: StageObject }) {
         </div>
       ))}
       <button type="button" onClick={() => store.addObjectRow(o.id)}>Acrescentar via</button>
+      {!pasting && <button type="button" onClick={() => setPasting(true)}>Colar várias vias…</button>}
+      {pasting && (
+        <div class="paste-box">
+          <label class="field">
+            <span>Uma via por linha: Instrumento; MIC/D.I.; Tripé (ou colado do Excel)</span>
+            <textarea aria-label="Vias a colar" rows={8} value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
+          </label>
+          <button type="button" disabled={pasted.length === 0} onClick={() => {
+            for (const r of pasted) store.addObjectRow(o.id, r);
+            setText(''); setPasting(false);
+          }}>{pasted.length === 1 ? 'Acrescentar 1 via' : `Acrescentar ${pasted.length} vias`}</button>
+          <button type="button" onClick={() => { setText(''); setPasting(false); }}>Cancelar</button>
+        </div>
+      )}
     </div>
   );
 }

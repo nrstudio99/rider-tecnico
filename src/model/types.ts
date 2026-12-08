@@ -1,6 +1,8 @@
 export type ObjectKind =
-  | 'riser' | 'drums' | 'percussion' | 'keys' | 'guitarAmp' | 'bassAmp' | 'pedalboard'
+  | 'riser' | 'drums' | 'percussion' | 'keys' | 'guitarAmp' | 'bassAmp' | 'guitar' | 'bass' | 'pedalboard'
   | 'vocalMic' | 'horn' | 'laptop' | 'talkback' | 'wedge' | 'generic';
+
+export type TextPart = 'label' | 'person' | 'badge';
 
 export interface ChannelRow { id: string; instrument: string; mic: string; stand: string }
 export interface PowerItem { count: number; description: string }
@@ -12,6 +14,8 @@ export interface StageObject {
   w: number; d: number; h: number; rotation: number;
   musicianId: string | null; section: string; channelGroup: string;
   channels: ChannelRow[]; power: PowerItem[]; stands: number;
+  /** desvio (m) dos textos em relação à posição automática */
+  offsets?: Partial<Record<TextPart, [number, number]>>;
 }
 
 export interface Musician {

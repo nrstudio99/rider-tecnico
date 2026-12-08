@@ -1,12 +1,14 @@
 import type { ObjectKind, RiderDoc } from './types';
 
-export const KIND_DEFAULTS: Record<ObjectKind, { label: string; w: number; d: number; h: number; channelGroup: string }> = {
+export const KIND_DEFAULTS: Record<ObjectKind, { label: string; palette?: string; w: number; d: number; h: number; channelGroup: string }> = {
   riser:      { label: 'Estrado',          w: 2,   d: 2,   h: 0.5, channelGroup: '' },
   drums:      { label: 'Bateria',          w: 2,   d: 2,   h: 0,   channelGroup: 'Drums' },
   percussion: { label: 'Percussão',        w: 2,   d: 2,   h: 0,   channelGroup: 'Percussão' },
   keys:       { label: 'Teclado',          w: 1.4, d: 0.4, h: 0,   channelGroup: 'Teclas' },
   guitarAmp:  { label: 'Amp Guitarra',     w: 0.7, d: 0.4, h: 0,   channelGroup: 'Guitarra' },
   bassAmp:    { label: 'Amp Baixo',        w: 0.7, d: 0.4, h: 0,   channelGroup: 'Baixo' },
+  guitar:     { label: 'Guitarra', palette: 'Guitarra (DI)',         w: 0.3, d: 0.2, h: 0,   channelGroup: 'Guitarra' },
+  bass:       { label: 'Baixo', palette: 'Baixo (DI)',            w: 0.3, d: 0.2, h: 0,   channelGroup: 'Baixo' },
   pedalboard: { label: 'Pedaleira',        w: 0.7, d: 0.35, h: 0,  channelGroup: 'Guitarra' },
   vocalMic:   { label: 'Voz',              w: 0.3, d: 0.3, h: 0,   channelGroup: 'Vozes' },
   horn:       { label: 'Metais',           w: 0.4, d: 0.4, h: 0,   channelGroup: 'Metais' },

@@ -54,6 +54,14 @@ export function ObjectIcon({ o }: { o: StageObject }) {
         </g>
       );
     }
+    case 'guitar':
+    case 'bass':
+      return (
+        <g>
+          <rect x={-hw} y={-hd} width={w} height={d} rx={0.03} fill="#fff" stroke={INK} stroke-width={0.02} />
+          <text x={0} y={0.045} font-size={0.12} font-weight="700" text-anchor="middle" fill={INK}>DI</text>
+        </g>
+      );
     case 'guitarAmp':
     case 'bassAmp':
       return (

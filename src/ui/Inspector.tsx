@@ -1,3 +1,5 @@
+import { KIND_DEFAULTS } from '../model/defaults';
+import type { ObjectKind } from '../model/types';
 import { useApp, useLib } from './storeContext';
 import { NumField, TextField } from './fields';
 import { ChannelTableEditor } from './ChannelTableEditor';
@@ -14,7 +16,7 @@ export function Inspector() {
         <h3>Palco</h3>
         <NumField label="Palco: boca de cena (m)" value={doc.stage.width} min={1} onCommit={(v) => store.setStage(v, doc.stage.depth)} />
         <NumField label="Palco: fundo (m)" value={doc.stage.depth} min={1} onCommit={(v) => store.setStage(doc.stage.width, v)} />
-        <p class="hint">Arrasta objetos da lista para o palco. Clica num objeto para o editar. Delete apaga o objeto selecionado.</p>
+        <p class="hint">Arrasta objetos da lista para o palco. Clica num objeto para o editar. Os nomes, os músicos e as vias (laranja) também se arrastam. Delete apaga o objeto selecionado.</p>
       </div>
     );
   }
@@ -23,6 +25,12 @@ export function Inspector() {
   return (
     <div class="inspector" key={o.id}>
       <h3>{o.label}</h3>
+      <label class="field">
+        <span>Tipo</span>
+        <select aria-label="Tipo" value={o.kind} onChange={(e) => store.changeKind(o.id, (e.target as HTMLSelectElement).value as ObjectKind)}>
+          {(Object.keys(KIND_DEFAULTS) as ObjectKind[]).map((k) => <option key={k} value={k}>{KIND_DEFAULTS[k].palette ?? KIND_DEFAULTS[k].label}</option>)}
+        </select>
+      </label>
       <TextField label="Nome" value={o.label} onCommit={(v) => up({ label: v })} />
       {o.kind !== 'riser' && (
         <label class="field">
@@ -74,6 +82,9 @@ export function Inspector() {
       )}
       <div class="inspector-actions">
         <button type="button" onClick={() => lib.addItem(toLibraryItem(o, musician, musician?.name ? `${o.label} (${musician.name})` : o.label))}>Guardar na biblioteca</button>
+        {o.offsets && Object.keys(o.offsets).length > 0 && (
+          <button type="button" onClick={() => store.resetOffsets(o.id)}>Repor textos</button>
+        )}
         <button type="button" class="danger" onClick={() => store.removeObject(o.id)}>Apagar objeto</button>
       </div>
     </div>

@@ -88,3 +88,32 @@ describe('store: biblioteca', () => {
     expect(st.objects.map((o) => o.musicianId)).toEqual(['m', 'm']);
   });
 });
+
+describe('store: mudar o tipo de objeto', () => {
+  it('Amp Baixo passa a Baixo (DI) mantendo vias, posição e nome personalizado', () => {
+    const s = createStore(doc());
+    const id = s.addObject('bassAmp', 3, 2);
+    s.addObjectRow(id, { instrument: 'Baixo' });
+    s.changeKind(id, 'bass');
+    const o = s.getState().doc.objects[0];
+    expect(o.kind).toBe('bass');
+    expect(o.label).toBe('Baixo');
+    expect([o.x, o.y]).toEqual([3, 2]);
+    expect(o.channels.map((c) => c.instrument)).toEqual(['Baixo']);
+    s.updateObject(id, { label: 'Baixo do Mário' });
+    s.changeKind(id, 'bassAmp');
+    expect(s.getState().doc.objects[0].label).toBe('Baixo do Mário');
+  });
+});
+
+describe('store: mover textos', () => {
+  it('guarda o desvio do nome, do músico e das vias, e repõe', () => {
+    const s = createStore(doc());
+    const id = s.addObject('bassAmp', 3, 2);
+    s.setOffset(id, 'label', 0.53, -0.21);
+    s.setOffset(id, 'badge', 1, 0);
+    expect(s.getState().doc.objects[0].offsets).toEqual({ label: [0.55, -0.2], badge: [1, 0] });
+    s.resetOffsets(id);
+    expect(s.getState().doc.objects[0].offsets).toEqual({});
+  });
+});

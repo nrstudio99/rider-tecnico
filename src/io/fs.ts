@@ -9,8 +9,9 @@ type Handle = FileSystemFileHandle & {
 };
 
 const w = window as any;
-const RIDER_TYPES = [{ description: 'Rider técnico', accept: { 'application/json': ['.rider'] } }];
-const LIB_TYPES = [{ description: 'Biblioteca de riders', accept: { 'application/json': ['.rider-lib'] } }];
+export const RIDER_TYPES = [{ description: 'Rider técnico', accept: { 'application/json': ['.rider'] } }];
+export const LIB_TYPES = [{ description: 'Biblioteca de riders', accept: { 'application/json': ['.riderlib'] } }];
+export const LIB_SUGGESTED_NAME = 'biblioteca.riderlib';
 const LIB_KEY = 'library-handle';
 
 export const fsSupported = () => typeof w.showOpenFilePicker === 'function';
@@ -62,7 +63,7 @@ export async function chooseLibraryFile(mode: 'open' | 'create'): Promise<Handle
   try {
     handle = mode === 'open'
       ? (await w.showOpenFilePicker({ types: LIB_TYPES }))[0]
-      : await w.showSaveFilePicker({ suggestedName: 'biblioteca.rider-lib', types: LIB_TYPES });
+      : await w.showSaveFilePicker({ suggestedName: LIB_SUGGESTED_NAME, types: LIB_TYPES });
   } catch (e: any) { if (e?.name === 'AbortError') return null; throw e; }
   return handle;
 }

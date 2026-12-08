@@ -67,7 +67,18 @@ function object(v: unknown): StageObject {
     channels: arr(o.channels).map(row),
     power: arr(o.power).map((p) => { const q = obj(p); return { count: num(q.count, 1), description: str(q.description) }; }),
     stands: num(o.stands, 0),
+    ...(o.offsets === undefined ? {} : { offsets: offsets(o.offsets) }),
   };
+}
+function offsets(v: unknown): StageObject['offsets'] {
+  const src = obj(v); const out: NonNullable<StageObject['offsets']> = {};
+  for (const k of ['label', 'person', 'badge'] as const) {
+    if (src[k] === undefined) continue;
+    const a = arr(src[k], false);
+    if (a.length !== 2) throw new Bad();
+    out[k] = [num(a[0]), num(a[1])];
+  }
+  return out;
 }
 function musician(v: unknown): Musician {
   const m = obj(v);

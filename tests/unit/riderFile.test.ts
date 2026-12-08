@@ -55,3 +55,12 @@ describe('riderFile: estrutura interna', () => {
     expect(() => parseRider(JSON.stringify(raw2))).toThrowError('O ficheiro está danificado ou não é um rider.');
   });
 });
+
+describe('riderFile: desvios dos textos', () => {
+  it('guarda e lê os desvios; valores inválidos dão ficheiro danificado', () => {
+    const d = sample(); d.objects[0].offsets = { person: [0.5, -0.25] };
+    expect(parseRider(serializeRider(d)).objects[0].offsets).toEqual({ person: [0.5, -0.25] });
+    const raw = JSON.parse(serializeRider(d)); raw.objects[0].offsets = { label: ['a', 1] };
+    expect(() => parseRider(JSON.stringify(raw))).toThrowError('O ficheiro está danificado ou não é um rider.');
+  });
+});

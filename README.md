@@ -13,7 +13,7 @@ App de browser (Chrome) para desenhar o stage plot à escala e gerar o rider té
 - **Textos:** nome da banda no rider, logo e contacto.
 - **Pré-visualização:** as 4 páginas; "Imprimir / PDF" abre a impressão do Chrome (escolher "Guardar como PDF").
 - **Abrir / Guardar / Guardar como** (`Ctrl+S`): ficheiros `.rider` no disco. Guardar grava por cima do ficheiro aberto.
-- **Biblioteca:** liga-se uma vez a um ficheiro `.rider-lib`; grava sozinha sempre que guardas um objeto.
+- **Biblioteca:** liga-se uma vez a um ficheiro `.riderlib`; grava sozinha sempre que guardas um objeto.
 
 ## Desenvolver
 

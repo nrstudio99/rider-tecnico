@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { KIND_DEFAULTS } from '../model/defaults';
 import { newId } from '../model/ids';
-import type { LibraryItem, LooseRow, Musician, ObjectKind, RiderDoc, StageObject, ChannelRow } from '../model/types';
+import type { LibraryItem, LooseRow, Musician, ObjectKind, RiderDoc, StageObject, ChannelRow, TextPart } from '../model/types';
 import { insertObjectRows } from '../rider/channels';
 import { instantiate } from '../library/library';
 import { normalizeChannelOrder } from '../io/riderFile';
@@ -76,6 +76,22 @@ export function createStore(initial: RiderDoc) {
         const groupChanged = patch.channelGroup !== undefined && patch.channelGroup !== o.channelGroup;
         Object.assign(o, patch);
         if (patch.channels) d.channelOrder = normalizeChannelOrder(d);
+        if (groupChanged) d.channelOrder = insertObjectRows(d, o);
+      });
+    },
+    setOffset(id: string, part: TextPart, dx: number, dy: number) {
+      const q = (v: number) => Math.round(v * 20) / 20 || 0;
+      change((d) => { const o = findObj(d, id); if (o) o.offsets = { ...o.offsets, [part]: [q(dx), q(dy)] }; });
+    },
+    resetOffsets(id: string) { change((d) => { const o = findObj(d, id); if (o) o.offsets = {}; }); },
+    changeKind(id: string, kind: ObjectKind) {
+      change((d) => {
+        const o = findObj(d, id); if (!o || o.kind === kind) return;
+        const from = KIND_DEFAULTS[o.kind], to = KIND_DEFAULTS[kind];
+        if (o.label === from.label) o.label = to.label;
+        const groupChanged = o.channelGroup === from.channelGroup && from.channelGroup !== to.channelGroup;
+        if (groupChanged) o.channelGroup = to.channelGroup;
+        o.kind = kind; o.w = to.w; o.d = to.d; o.h = to.h;
         if (groupChanged) d.channelOrder = insertObjectRows(d, o);
       });
     },
